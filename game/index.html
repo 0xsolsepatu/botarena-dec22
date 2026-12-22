@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">⚔</span> BotArena <small>replayable duels for autonomous bots</small></div>
+  <nav id="tabs">
+    <button data-screen="arena" class="on">Arena · live duel</button>
+    <button data-screen="replay">Replay</button>
+    <button data-screen="board">Leaderboard</button>
+    <button data-screen="compare">Version comparison</button>
+    <button data-screen="dev">Developer</button>
+  </nav>
+</header>
+
+<section id="screen-arena" class="screen on">
+  <div class="controls card">
+    <label>Bot A <select id="botA"></select></label>
+    <label>Bot B <select id="botB"></select></label>
+    <label>Seed <input id="seed" value="arena-3" size="10"></label>
+    <button id="newDuel" class="primary">New duel</button>
+    <span class="spacer"></span>
+    <button id="playBtn" class="primary">▶ Play</button>
+    <button id="stepBack">⏮ Step back</button>
+    <button id="stepFwd">Step forward ⏭</button>
+    <button id="toEnd">Finish ⏩</button>
+  </div>
+  <div id="arenaMain"></div>
+</section>
+
+<section id="screen-replay" class="screen">
+  <div class="controls card">
+    <label>Replay seed <input id="replaySeed" value="arena-3" size="10"></label>
+    <label>Bot A <select id="replayA"></select></label>
+    <label>Bot B <select id="replayB"></select></label>
+    <button id="openReplay" class="primary">Open replay from seed</button>
+    <span class="spacer"></span>
+    <button id="replayBack">⏮ Prev order</button>
+    <input id="replayRange" type="range" min="0" max="59" value="37">
+    <button id="replayFwd">Next order ⏭</button>
+  </div>
+  <div id="replayMain"></div>
+</section>
+
+<section id="screen-board" class="screen"><div id="boardMain"></div></section>
+<section id="screen-compare" class="screen">
+  <div class="controls card">
+    <label>Version X <select id="cmpX"></select></label>
+    <label>Version Y <select id="cmpY"></select></label>
+    <span class="hint">Same three opponents, same seeds (11 · 22 · 33) for both versions.</span>
+    <button id="runCompare" class="primary">Run comparison</button>
+  </div>
+  <div id="compareMain"></div>
+</section>
+
+<section id="screen-dev" class="screen"><div id="devMain"></div></section>
+
+<footer>Sealed-bid delivery orders · 30 orders (1–5 units, ceiling 8–28) · cost 3/unit · 24 capacity each ·
+lowest valid bid wins · <b>Seat A wins equal bids</b> · same orders played twice, seats swapped · no network, no sign-in.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
